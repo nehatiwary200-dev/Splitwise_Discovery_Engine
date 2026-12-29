@@ -1,0 +1,13 @@
+{
+  "review_dates": {},
+  "audit": {
+    "workbook": "splitwise_reviews_clean_v2.xlsx",
+    "sheet": "Reviews",
+    "join_key": "Key = id (exact, trimmed)",
+    "workbook_rows": 541,
+    "dataset_ids": 1358,
+    "matched_dates": 0,
+    "conflicting_dates_excluded": 0,
+    "date_meaning": "Review date, not collection date"
+  }
+}

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102e29">
+<title>Splitwise Research Studio</title>
+<style>
+:root{--ink:#172d29;--muted:#526760;--green:#17664f;--lime:#c8ef93;--paper:#f3f6f2;--line:#dce5dd;--white:#fff;--soft:#e8f3e9;--warn:#85500c;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #368b73;outline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.6vw,58px);line-height:1.08;letter-spacing:-.055em;font-weight:650}h2{font-size:25px;letter-spacing:-.035em;line-height:1.2}h3{font-size:17px;letter-spacing:-.02em}small,.muted{color:var(--muted)}.shell{max-width:1360px;margin:auto;padding:0 32px}.top{background:#102e29;color:#fff;border-bottom:1px solid #284b42}.top .shell{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:650;letter-spacing:-.025em;font-size:20px}.mark{width:38px;height:38px;border-radius:12px;background:var(--lime);display:grid;place-items:center;color:#14372e}.mark svg{width:25px;height:25px}.tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:750}.top .tag{color:#c0d9ce}.nav{background:white;border-bottom:1px solid var(--line)}.nav .shell{display:flex;gap:22px;overflow:auto}.nav button{white-space:nowrap;background:none;border:0;border-bottom:3px solid transparent;padding:16px 2px;color:var(--muted);font-weight:600}.nav button[aria-selected=true]{border-color:var(--green);color:var(--green)}main.shell{padding-top:28px;padding-bottom:42px}.panel[hidden]{display:none!important}.hero{position:relative;overflow:hidden;background:#163d33;color:white;border-radius:24px;padding:clamp(25px,4vw,52px);min-height:236px;display:flex;align-items:center}.hero .copy{position:relative;z-index:1;max-width:690px}.hero .tag{color:var(--lime);margin-bottom:15px}.hero p{color:#d3e6dc;max-width:590px;margin-top:15px;font-size:16px}.hero-art{position:absolute;right:-45px;top:-48px;width:330px;height:330px;opacity:.52;pointer-events:none;background:repeating-radial-gradient(ellipse at center,transparent 0 15px,#5c8b70 16px 17px,transparent 18px 26px);transform:rotate(-22deg)}.hero .pill{display:inline-block;margin-top:18px;color:#d4eadc;border:1px solid #658777;border-radius:40px;padding:5px 11px;font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 24px}.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-width:0;box-shadow:0 2px 5px #233e2a06}.stat{padding:18px 20px}.stat .value{font-size:clamp(27px,3vw,39px);font-weight:660;letter-spacing:-.06em;line-height:1.15;margin:8px 0 3px;font-variant-numeric:tabular-nums}.stat .label{font-size:13px;font-weight:650;color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px}.cardhead{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:18px}.cardhead p{margin-top:4px;color:var(--muted);font-size:13px}.bar-row{display:grid;grid-template-columns:110px minmax(30px,1fr) 55px;gap:10px;align-items:center;margin:13px 0;font-size:13px}.track{height:10px;background:#e8eee8;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;background:#358468}.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:650}.notice{background:var(--soft);border:1px solid #c9decc;border-radius:13px;padding:14px 16px;color:#345445;font-size:14px}.notice.warn{background:#fff4df;border-color:#ebd6ab;color:#70480b}.pipeline{list-style:none;padding:0;margin:0;display:grid;gap:10px}.pipeline li{display:flex;gap:12px;align-items:start}.step{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:10px;background:var(--soft);color:var(--green);font-weight:700}.pipeline b{display:block}.pipeline p{font-size:13px;color:var(--muted)}.section-title{margin:24px 0 12px}.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}.btn{border:1px solid var(--green);background:var(--green);color:white;border-radius:10px;padding:10px 16px;font-weight:650}.btn.secondary{background:white;color:var(--green);border-color:var(--line)}.field{display:grid;gap:6px;margin:12px 0;font-weight:600}.field input,.field textarea,.field select{border:1px solid #c7d5ca;background:white;color:var(--ink);border-radius:10px;padding:10px 12px;width:100%;font-weight:400}.field textarea{resize:vertical;min-height:130px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:13px;text-align:left}th,td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eaf1e9;font-weight:700;white-space:nowrap}tr:last-child td{border-bottom:0}td{overflow-wrap:anywhere}td.text{min-width:230px;max-width:540px}.chip{display:inline-block;border-radius:30px;padding:3px 9px;background:var(--soft);color:#23583f;font-size:12px;font-weight:650}.filters{display:grid;grid-template-columns:1fr 160px;gap:12px}.empty{padding:24px 12px;color:var(--muted);text-align:center}.foot{border-top:1px solid var(--line);padding-top:18px;margin-top:28px;color:var(--muted);font-size:12px}.status{margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}.status.error{color:#a02c22}.subgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel-intro{margin-bottom:18px}.panel-intro p{color:var(--muted);margin-top:5px}.labelrow{display:flex;justify-content:space-between;gap:8px;align-items:center}.result-block{margin-top:16px}.progress{height:9px;border-radius:10px;background:var(--line);overflow:hidden;margin-top:10px}.progress div{height:100%;background:var(--green);width:0}.sr{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+@media(max-width:800px){.shell{padding-left:18px;padding-right:18px}.stats{grid-template-columns:repeat(2,1fr)}.grid,.subgrid{grid-template-columns:1fr}.hero-art{opacity:.2}.top .tag{display:none}.nav .shell{gap:18px}.card{padding:17px}}
+@media(max-width:480px){.filters{grid-template-columns:1fr}.bar-row{grid-template-columns:85px 1fr 44px}.stat{padding:14px}.hero{border-radius:16px}.top .shell{min-height:60px}.brand{font-size:17px}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.bar-row{grid-template-columns:minmax(90px,1fr) minmax(32px,1fr) 42px}.shell{padding-left:12px;padding-right:12px}.card{padding:14px}.nav .shell{gap:14px}.tablewrap{max-width:100%} .hero{min-height:0}}
+.journey{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}.journey>div{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow-wrap:anywhere}.journey b,.journey small{display:block}
+@media(max-width:600px){.journey{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.judge{min-width:135px;max-width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;background:white;color:var(--ink)}summary{cursor:pointer}
+</style>
+</head>
+<body>
+<header class="top"><div class="shell"><div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M3 8h13l-3-3m3 3-3 3M21 16H8l3-3m-3 3 3 3"/></svg></span>Splitwise Research Studio</div><span class="tag">Growth research · Working prototype</span></div></header>
+<nav class="nav" aria-label="Research workspace"><div class="shell" role="tablist">
+<button role="tab" aria-selected="true" data-tab="overview">Overview</button>
+<button role="tab" aria-selected="false" data-tab="explore">Explore data</button>
+<button role="tab" aria-selected="false" data-tab="lab">Classification lab</button>
+<button role="tab" aria-selected="false" data-tab="validation">Validation</button>
+<button role="tab" aria-selected="false" data-tab="runs">Run dataset</button>
+</div></nav>
+<main class="shell">
+<section class="panel" id="overview" role="tabpanel">
+<div class="hero"><div class="hero-art" aria-hidden="true"></div><div class="copy"><div class="tag">Shared expense discovery engine · V3</div><h1>Why do shared expenses stay open?</h1><p>Explore public feedback, classify the reasons people report for delayed settlement, and check the evidence behind each insight.</p><span class="pill">Business focus · Fully paid within 7 days</span></div></div>
+<div class="card" style="margin-top:18px"><label class="labelrow"><span><b>Count repeated text once</b><br><small>Use the first item in each exact normalized text group. Original records stay intact.</small></span><input type="checkbox" id="dedupe" style="width:auto"></label><p id="duplicate-summary" class="muted"></p></div>
+<div class="stats">
+<div class="card stat"><div class="label">Collected items</div><div class="value" id="stat-total">—</div><small>Across all sources</small></div>
+<div class="card stat"><div class="label">AI labelled</div><div class="value" id="stat-labelled">—</div><small>Published or local results</small></div>
+<div class="card stat"><div class="label">First-hand accounts</div><div class="value" id="stat-own">—</div><small>From labelled items</small></div>
+<div class="card stat"><div class="label">Reasons reported</div><div class="value" id="stat-why">—</div><small>First-hand delay reasons</small></div>
+</div>
+<div class="card" style="margin-bottom:18px"><div class="cardhead"><div><h2>Evidence funnel</h2><p>Counts of items at each filtering step, not a settlement rate.</p></div></div><div id="funnel" class="stats" style="margin:0"></div></div>
+<div class="grid">
+<article class="card"><div class="cardhead"><div><h2>Reported delay reasons</h2><p>First-hand accounts with a stated reason</p></div></div><div id="reasons" class="empty">Loading results…</div></article>
+<article class="card"><div class="cardhead"><div><h2>Source coverage</h2><p>Collected items by source</p></div></div><div id="sources" class="empty">Loading sources…</div></article>
+</div>
+<div class="grid" style="margin-top:18px">
+<article class="card"><h2>How the engine works</h2><ol class="pipeline" style="margin-top:16px"><li><span class="step">1</span><div><b>Collect public feedback</b><p>Review the source coverage and collection limits.</p></div></li><li><span class="step">2</span><div><b>Classify with structured labels</b><p>Identify topic, evidence type, delay reason and reported status.</p></div></li><li><span class="step">3</span><div><b>Check against human labels</b><p>Upload a hand-labelled CSV in Validation.</p></div></li></ol></article>
+<article class="card"><h2>Read findings carefully</h2><p class="notice warn" style="margin-top:14px">Public posts overrepresent people who choose to post. Counts describe this dataset. They cannot estimate the real percentage of bills settled within seven days.</p><div class="actions"><button class="btn" data-go="explore">Explore source items</button><button class="btn secondary" data-go="lab">Try classification</button></div></article>
+</div>
+<div class="card" style="margin-top:18px"><h2>Compare reported delay reasons</h2><p class="muted">First-hand labelled accounts with a stated reason. Counts are comments, not people or bills.</p>
+<label class="field">Compare by<select id="cross-by"><option value="source">Source</option><option value="group_type">Group type</option><option value="settle_method">Payment method</option></select></label><div id="cross-table"></div></div>
+<div class="grid" style="margin-top:18px"><article class="card"><h2>Topics by rating</h2><p class="muted">Compare 1–2 and 4–5 star reviews. Unrated items and 3-star reviews are excluded.</p><div id="rating-table"></div></article>
+<article class="card"><h2>Evidence by delay reason</h2><p class="muted">Only exact quotes verified against the source text are shown.</p><div id="quotes"></div></article></div>
+<div class="card" style="margin-top:18px"><h2>Opportunity comparison</h2><p class="muted">Counts and quotes come from first-hand AI labels. Payment impact and Splitwise influence are your editable judgments, saved in this browser.</p><div id="opportunities"></div><button class="btn secondary" id="export-notes" style="margin-top:12px">Download research notes</button></div>
+<div class="card" style="margin-top:18px"><h2>Expense journey</h2><p class="muted">Counts of manually checked comments with an exact supporting quote. Unknown means no confirmed annotation yet.</p><div id="journey" class="journey"></div>
+<details style="margin-top:14px"><summary>Add a manual evidence note</summary><label class="field">Item ID<input id="note-id" placeholder="Source item ID"></label><label class="field">Stage<select id="note-stage"><option>Added</option><option>Checked</option><option>Agreed</option><option>Paid</option><option>Recorded</option></select></label><label class="field">Exact quote from that item<textarea id="note-quote" maxlength="300"></textarea></label><button class="btn" id="save-note">Save checked evidence</button><p id="note-status" class="status" role="status"></p><div id="manual-notes"></div></details></div>
+<div class="card" style="margin-top:18px"><h2>How it works and its limits</h2><p>Public comments are labelled by Gemini when you run the classifier. The dashboard filters first-hand accounts and shows stated reasons with checked quotes. You can review duplicates, add journey evidence and record your own opportunity judgments.</p><p class="notice warn" style="margin-top:12px">Comments are not a representative sample of people or bills. Quiet settlements may never appear. Labels can be wrong. The engine cannot measure the actual seven-day settlement rate. Original links and verified locations are unavailable. Review dates appear only when an exact Excel ID matches.</p><p id="date-audit" class="muted" style="margin-top:10px"></p></div>
+<div id="overview-status" class="status" role="status"></div>
+</section>
+<section class="panel" id="explore" role="tabpanel" hidden>
+<div class="panel-intro"><h2>Explore feedback</h2><p>Inspect collected comments and their labels where available.</p></div>
+<div class="card"><div class="filters"><label class="field">Search text or ID<input id="search" placeholder="Search comments…"></label><label class="field">Source<select id="source-filter"><option value="">All sources</option></select></label></div>
+<div id="explore-count" class="muted"></div><div id="explore-table"></div><div class="actions"><button class="btn secondary" id="prev">Previous</button><button class="btn secondary" id="next">Next</button><span id="page-info" class="muted"></span></div></div>
+</section>
+<section class="panel" id="lab" role="tabpanel" hidden>
+<div class="panel-intro"><h2>Classification lab</h2><p>Test the prompt on up to five comments in English, Hindi or Hinglish.</p></div>
+<div class="card"><label class="field">Comments, one per line<textarea id="try" maxlength="6000" placeholder="Paste comments here. Remove names and payment details."></textarea></label><div class="notice">Text is sent to the configured AI provider for classification. Do not include personal or payment information.</div>
+<div class="actions"><button class="btn" id="analyse">Analyse comments</button></div><div id="try-status" class="status" role="status"></div><div id="tried" class="result-block"></div></div>
+</section>
+<section class="panel" id="validation" role="tabpanel" hidden>
+<div class="panel-intro"><h2>Human label validation</h2><p>Compare engine outputs with a hand-labelled tuning or blind CSV.</p></div>
+<div class="card"><label class="field">Labelled CSV<input type="file" id="csv-file" accept=".csv,text/csv"></label>
+<p class="muted">Expected columns include id, text and your_topic, your_delay_reason, your_evidence or your_status. Blank labels are excluded from agreement calculations. Validation uses public batches of five and pauses between calls. Do not upload private data.</p>
+<div class="actions"><button class="btn" id="validate">Run comparison</button></div><div class="status" id="validation-status" role="status"></div><div id="eval"></div></div>
+</section>
+<section class="panel" id="runs" role="tabpanel" hidden>
+<div class="panel-intro"><h2>Dataset run</h2><p>Owner controls for classifying the collected dataset.</p></div>
+<div class="card"><label class="field">Run code<input id="code" type="password" autocomplete="off" placeholder="Enter owner run code"></label>
+<div class="notice warn">A full run uses API quota and may incur cost. Estimate the run first. Exact duplicate comments and matching saved labels are reused. Quota errors stop the run so you can resume later. Results are saved in this browser. Download the JSON and add it to data/results.json before redeploying to publish findings.</div>
+<label class="field">Maximum Gemini requests this run<input type="number" id="request-cap" min="1" max="1000" value="10"></label><div class="actions"><button class="btn" id="plan-run">Estimate full run</button><button class="btn" id="run" disabled>Start paid AI run</button><button class="btn secondary" id="download">Download results.json</button><button class="btn secondary" id="failed-download">Download failed IDs</button></div>
+<div class="progress" aria-hidden="true"><div id="progress-fill"></div></div><div id="run-status" class="status" role="status"></div></div>
+</section>
+<footer class="foot">Splitwise Research Studio · Research prototype · Public feedback is directional evidence. Model labels require human validation.</footer>
+</main>
+<script id="research-code">
+// Pure, non-AI research helpers. Shared by browser and local tests.
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.Research=factory()})(typeof globalThis!=='undefined'?globalThis:this,function(){
+ const stages=['Added','Checked','Agreed','Paid','Recorded'];
+ function normalized(text){return String(text||'').trim().replace(/\s+/g,' ').toLowerCase()}
+ function duplicates(items){
+  const groups=new Map(),representative=new Map(),repeated=new Set();
+  for(const x of items){const key=normalized(x.text);if(!key)continue;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(x.id)}
+  for(const ids of groups.values()){for(const id of ids){representative.set(id,ids[0]);if(ids.length>1)repeated.add(id)}}
+  return {representative,repeated,groups:[...groups.values()].filter(a=>a.length>1)};
+ }
+ function select(items,once){if(!once)return items.slice();const d=duplicates(items);return items.filter(x=>!d.representative.has(x.id)||d.representative.get(x.id)===x.id)}
+ function validNote(note,byId){const x=byId.get(note.id);return !!x&&stages.includes(note.stage)&&typeof note.quote==='string'&&note.quote.trim().length>0&&x.text.includes(note.quote)}
+ function journey(notes,items){const map=new Map(items.map(x=>[x.id,x]));return stages.map(stage=>({stage,count:new Set(notes.filter(n=>n.stage===stage&&validNote(n,map)).map(n=>n.id)).size}))}
+ function opportunities(rows,items){
+  const byId=new Map(items.map(x=>[x.id,x])), groups=new Map();
+  for(const r of rows){
+   if(r.evidence!=='Own experience'||!r.delay_reason||r.delay_reason==='None stated'||!byId.has(r.id))continue;
+   if(!groups.has(r.delay_reason))groups.set(r.delay_reason,{reason:r.delay_reason,count:0,sources:new Set(),quote:null});
+   const g=groups.get(r.delay_reason);g.count++;g.sources.add(byId.get(r.id).source);
+   if(!g.quote&&r.quote_ok&&r.quote&&byId.get(r.id).text.includes(r.quote))g.quote={id:r.id,text:r.quote};
+  }
+  return [...groups.values()].map(g=>({...g,sources:[...g.sources].sort()})).sort((a,b)=>b.count-a.count||a.reason.localeCompare(b.reason));
+ }
+ return {stages,normalized,duplicates,select,validNote,journey,opportunities};
+});
+
+</script>
+<script id="app-code">
+'use strict';
+const $=id=>document.getElementById(id);
+const F=['topic','delay_reason','evidence','status'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const table=(heads,rows)=>'<div class="tablewrap"><table><thead><tr>'+heads.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td class="text">'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+let items=[], published=[], local={}, failures={}, page=0, busy=false, dates={}, audit={}, notes=[], judgments={};
+try{notes=JSON.parse(localStorage.getItem('splitwise-v3-notes')||'[]');judgments=JSON.parse(localStorage.getItem('splitwise-v3-judgments')||'{}')}catch(e){}
+try{local=JSON.parse(localStorage.getItem('splitwise-studio-results')||'{}')||{};failures=JSON.parse(localStorage.getItem('splitwise-studio-failures')||'{}')||{}}catch(e){}
+const allResults=()=>Object.values({...Object.fromEntries(published.filter(r=>r&&r.id).map(r=>[r.id,r])),...local});
+const selectedItems=()=>Research.select(items,$("dedupe").checked);
+const current=(all=false)=>{const index=new Map((all?items:selectedItems()).map(x=>[x.id,x]));return allResults().filter(r=>index.has(r.id)&&!r.error&&r.topic).map(r=>({...r,source:index.get(r.id).source,stars:index.get(r.id).stars,text:index.get(r.id).text}))};
+function tab(id){document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==id);document.querySelectorAll('[data-tab]').forEach(b=>{b.setAttribute('aria-selected',String(b.dataset.tab===id));b.tabIndex=b.dataset.tab===id?0:-1});if(id==='explore')renderExplore()}
+document.querySelectorAll('[data-tab],[data-go]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab||b.dataset.go)));
+document.querySelector('.nav').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;const a=[...document.querySelectorAll('[data-tab]')],i=a.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=e.key==='Home'?0:e.key==='End'?a.length-1:(i+(e.key==='ArrowRight'?1:-1)+a.length)%a.length;tab(a[n].dataset.tab);a[n].focus()});
+function countBy(a,k){const c=new Map();a.forEach(x=>{const v=x[k]||'Unknown';c.set(v,(c.get(v)||0)+1)});return [...c].sort((a,b)=>b[1]-a[1])}
+function bars(entries){const max=Math.max(1,...entries.map(x=>x[1]));return entries.map(([k,n])=>'<div class="bar-row"><span>'+esc(k)+'</span><div class="track"><div class="fill" style="width:'+100*n/max+'%"></div></div><span class="num">'+n.toLocaleString()+'</span></div>').join('')}
+function status(id,msg,error=false){$(id).textContent=msg;$(id).classList.toggle('error',error)}
+function render(){
+ const d=Research.duplicates(items), selectedRows=selectedItems();
+ status('duplicate-summary',d.groups.length+' repeated-text groups. '+d.repeated.size+' items flagged. '+selectedRows.length+' items in current analysis.');
+ const rows=current(),money=rows.filter(r=>r.evidence!=='Not about shared money'),own=money.filter(r=>r.evidence==='Own experience'),why=own.filter(r=>r.delay_reason&&r.delay_reason!=='None stated');
+ for(const [id,n] of [['total',items.length],['labelled',rows.length],['own',own.length],['why',why.length]])$('stat-'+id).textContent=n.toLocaleString();
+ $('funnel').innerHTML=[['Collected',selectedRows.length],['Labelled',rows.length],['Shared money',money.length],['First-hand',own.length],['Reason stated',why.length]].map(([k,n])=>'<div class="stat" style="background:var(--soft);border-radius:12px"><div class="label">'+k+'</div><div class="value">'+n.toLocaleString()+'</div></div>').join('');
+ $('sources').className='';$('sources').innerHTML=selectedRows.length?bars(countBy(selectedRows,'source')):'No items loaded.';
+ $('reasons').className=why.length?'':'empty';$('reasons').innerHTML=why.length?bars(countBy(why,'delay_reason')):'No first-hand delay labels yet.';
+ const key=$('cross-by').value,groups=countBy(why,key).map(x=>x[0]),reasons=countBy(why,'delay_reason').map(x=>x[0]);
+ $('cross-table').innerHTML=why.length?table(['Reason',...groups,'Total'],reasons.map(d=>[d,...groups.map(g=>why.filter(r=>r.delay_reason===d&&(r[key]||'Unknown')===g).length),why.filter(r=>r.delay_reason===d).length])):'<p class="empty">Run the classifier to populate this comparison.</p>';
+ const low=money.filter(r=>Number(r.stars)>=1&&Number(r.stars)<=2),high=money.filter(r=>Number(r.stars)>=4&&Number(r.stars)<=5);
+ const pct=(a,t)=>a.length?(100*a.filter(r=>r.topic===t).length/a.length).toFixed(1)+'%':'n/a';
+ $('rating-table').innerHTML=money.length?table(['Topic','1–2 stars (n='+low.length+')','4–5 stars (n='+high.length+')'],countBy(money,'topic').map(([t])=>[t,pct(low,t),pct(high,t)])):'<p class="empty">No labelled reviews yet.</p>';
+ $('quotes').innerHTML=reasons.length?reasons.map(d=>{const matches=why.filter(r=>r.delay_reason===d&&r.quote_ok&&r.quote&&r.text.includes(r.quote));return '<details style="margin-top:12px"><summary><b>'+esc(d)+'</b> · '+matches.length+' verified quotes</summary>'+matches.slice(0,10).map(r=>'<p style="margin:8px 0"><span class="chip">'+esc(r.id)+'</span> '+esc(r.quote)+(r.other_reason?' — '+esc(r.other_reason):'')+'</p>').join('')+'</details>'}).join(''):'<p class="empty">No verified quotes yet.</p>';
+ const selected=$('source-filter').value;$('source-filter').innerHTML='<option value="">All sources</option>'+countBy(items,'source').map(([s])=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('');$('source-filter').value=selected;
+ status('overview-status',rows.length?'Showing '+rows.length+' labelled items, including any browser-local results. Labels may include earlier prompt versions.':'Dataset loaded. No published classifications yet.');
+ if(!$('explore').hidden)renderExplore();renderResearch();runProgress();
+}
+$('cross-by').onchange=render;
+function renderExplore(){
+ const q=$('search').value.toLowerCase(),src=$('source-filter').value,labels=new Map(current().map(r=>[r.id,r]));
+ const repeated=Research.duplicates(items).repeated;
+ const filtered=items.filter(x=>(!src||x.source===src)&&(!q||(x.text+' '+x.id).toLowerCase().includes(q)));
+ const pages=Math.max(1,Math.ceil(filtered.length/20));page=Math.min(page,pages-1);
+ $('explore-count').textContent=filtered.length.toLocaleString()+' matching items';
+ $('explore-table').innerHTML=filtered.length?table(['ID','Source','Review date','Repeated text','Comment',...F,'Other reason'],filtered.slice(page*20,page*20+20).map(x=>{const r=labels.get(x.id)||{};return [x.id,x.source,dates[x.id]||'Not available',repeated.has(x.id)?'Flagged':'No',x.text,...F.map(f=>r[f]||'Not labelled'),r.other_reason||'']})):'<div class="empty">No matching items.</div>';
+ $('page-info').textContent='Page '+(page+1)+' of '+pages;$('prev').disabled=page===0;$('next').disabled=page>=pages-1;
+}
+$('dedupe').onchange=()=>{page=0;render()};
+$('search').oninput=$('source-filter').onchange=()=>{page=0;renderExplore()};
+$('prev').onclick=()=>{page=Math.max(0,page-1);renderExplore()};$('next').onclick=()=>{page++;renderExplore()};
+function renderResearch(){
+ const chosen=selectedItems(), groups=Research.opportunities(current(),chosen);
+ $('opportunities').innerHTML=groups.length?'<div class="tablewrap"><table><thead><tr><th>Delay reason</th><th>First-hand count</th><th>Sources</th><th>Example quote / ID</th><th>Your impact judgment</th><th>Your influence judgment</th></tr></thead><tbody>'+groups.map(g=>{
+  const j=judgments[g.reason]||{}, opts=['Not reviewed','Actual payment','Record accuracy only','Both','Unclear'];
+  return '<tr><td>'+esc(g.reason)+'</td><td>'+g.count+'</td><td>'+esc(g.sources.join(', '))+'</td><td>'+(g.quote?'<b>'+esc(g.quote.id)+'</b><br>'+esc(g.quote.text):'No verified quote')+'</td><td><select class="judge" data-impact="'+esc(g.reason)+'">'+opts.map(o=>'<option '+((j.impact||'Not reviewed')===o?'selected':'')+'>'+esc(o)+'</option>').join('')+'</select></td><td><textarea class="judge" data-influence="'+esc(g.reason)+'" placeholder="Your assessment">'+esc(j.influence||'')+'</textarea></td></tr>';
+ }).join('')+'</tbody></table></div>':'<p class="empty">No first-hand delay reasons labelled yet.</p>';
+ const counts=Research.journey(notes,chosen);
+ $('journey').innerHTML=counts.map((x,i)=>'<div><small>Step '+(i+1)+'</small><b>'+x.stage+'</b><span>'+(x.count?x.count+' checked items':'Unknown')+'</span></div>').join('');
+ $('manual-notes').innerHTML=notes.length?table(['ID','Stage','Exact quote'],notes.map(n=>[n.id,n.stage,n.quote])):'<p class="muted">No manual notes yet.</p>';
+}
+function saveResearch(){try{localStorage.setItem('splitwise-v3-notes',JSON.stringify(notes));localStorage.setItem('splitwise-v3-judgments',JSON.stringify(judgments));return true}catch(e){status('note-status','Browser storage unavailable. Export your notes before closing.',true);return false}}
+$('opportunities').addEventListener('change',e=>{
+ const k=e.target.dataset.impact||e.target.dataset.influence;if(!k)return;
+ judgments[k]={...judgments[k],...(e.target.dataset.impact?{impact:e.target.value}:{influence:e.target.value}),author:'Researcher judgment'};
+ saveResearch();
+});
+$('save-note').onclick=()=>{
+ const note={id:$('note-id').value.trim(),stage:$('note-stage').value,quote:$('note-quote').value.trim()};
+ if(!Research.validNote(note,new Map(items.map(x=>[x.id,x])))){status('note-status','Enter an existing ID and an exact quote from its text.',true);return}
+ if(!notes.some(n=>n.id===note.id&&n.stage===note.stage))notes.push(note);
+ else notes=notes.map(n=>n.id===note.id&&n.stage===note.stage?note:n);
+ const saved=saveResearch();renderResearch();if(saved)status('note-status','Manual evidence saved in this browser.');
+};
+$('export-notes').onclick=()=>download('researcher-notes.json',{judgments,journey_notes:notes,notice:'Researcher judgments and manually checked quotes; not AI findings.'});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function call(batch,code=''){
+ const r=await fetch('/api/classify',{method:'POST',headers:{'content-type':'application/json',...(code?{'x-run-code':code}:{})},body:JSON.stringify({items:batch})});
+ let j;try{j=await r.json()}catch(e){throw Error('API unavailable. Serve through Vercel or a compatible local server.')}
+ if(r.status===429)throw Error((j.error||'Quota limit reached.')+' Retry after '+(r.headers.get('Retry-After')||'60')+' seconds.');
+ if(!r.ok)throw Error(j.error||'Request failed');
+ if(!Array.isArray(j.results))throw Error('Invalid API response');
+ return j.results;
+}
+$('analyse').onclick=async()=>{
+ const lines=$('try').value.split('\n').map(s=>s.trim()).filter(Boolean);
+ if(!lines.length||lines.length>5||lines.some(s=>s.length>1200)){status('try-status','Enter 1–5 comments, each at most 1,200 characters.',true);return}
+ const batch=lines.map((text,i)=>({id:'T'+i,text}));$('analyse').disabled=true;$('tried').innerHTML='';status('try-status','Classifying…');
+ try{const out=await call(batch),byId=new Map(out.map(r=>[r.id,r]));$('tried').innerHTML=table(['Comment',...F,'Other reason','Quote check'],batch.map(x=>{const r=byId.get(x.id)||{};return [x.text,...F.map(f=>r.error?'Invalid output':r[f]||'Unknown'),r.other_reason||'',r.quote_ok?'Matched':'Not verified']}));status('try-status','Classification complete. Review labels against the original text.')}
+ catch(e){status('try-status',e.message,true)}finally{$('analyse').disabled=false}
+};
+function persist(){try{localStorage.setItem('splitwise-studio-results',JSON.stringify(local));localStorage.setItem('splitwise-studio-failures',JSON.stringify(failures))}catch(e){throw Error('Browser storage is full. Download results before closing.')}}
+function runProgress(){const n=current(true).length;$('progress-fill').style.width=(items.length?100*n/items.length:0)+'%';if(!$('run-status').textContent)status('run-status',n+' of '+items.length+' items labelled. '+Object.keys(failures).length+' failed.')}
+let approvedPlan=null;
+// No AI requests are made while planning. Match exact text, prompt hash and model.
+function buildPlan(config){
+ const saved=new Map(), rawById=new Map(items.map(x=>[x.id,x]));
+ for(const r of allResults()){
+  const item=rawById.get(r.id),m=r.meta||{};
+  if(item&&r.text===item.text&&r.topic&&!r.error&&m.prompt_sha256===config.prompt_sha256&&m.model_requested===config.model_requested)
+   if(!saved.has(item.text))saved.set(item.text,r);
+ }
+ const groups=new Map();
+ for(const x of items){if(!groups.has(x.text))groups.set(x.text,[]);groups.get(x.text).push(x)}
+ const reuse=[],pending=[];
+ for(const [text,group] of groups){
+  if(saved.has(text))reuse.push({group,result:saved.get(text)});
+  else pending.push(group);
+ }
+ return {config,reuse,pending,requests:Math.ceil(pending.length/15)};
+}
+function copyGroup(group,result){
+ for(const item of group){
+  local[item.id]={...result,...item,id:item.id,...(item.id!==result.id?{reused_from:result.id}:{})};
+  delete failures[item.id];
+ }
+}
+$('plan-run').onclick=async()=>{
+ if(busy)return;
+ approvedPlan=null;$('run').disabled=true;
+ status('run-status','Checking current configuration and saved results…');
+ try{
+  const r=await fetch('/api/classify',{method:'GET',cache:'no-store'});
+  if(!r.ok)throw Error('Could not check classifier configuration.');
+  const config=await r.json();
+  if(!config.prompt_sha256||!config.model_requested)throw Error('Deploy the updated API before estimating a run.');
+  approvedPlan=buildPlan(config);
+  const reused=approvedPlan.reuse.reduce((n,g)=>n+g.group.length,0);
+  const pending=approvedPlan.pending.reduce((n,g)=>n+g.length,0);
+  status('run-status',items.length+' items. '+reused+' can reuse saved labels. '+pending+' items need '+approvedPlan.pending.length+' unique comments, up to '+approvedPlan.requests+' Gemini requests at 15 per batch. Your request cap applies to this run. Actual token cost depends on the model and output. Enter the owner code and start only if acceptable.');
+  $('run').disabled=false;
+ }catch(e){status('run-status',e.message,true)}
+};
+$('run').onclick=async()=>{
+ if(busy||!approvedPlan)return;
+ if(!$('code').value){status('run-status','Enter the owner run code.',true);return}
+ const plan=approvedPlan;approvedPlan=null;busy=true;$('run').disabled=true;$('plan-run').disabled=true;
+ let completed=0, requests=0;
+ try{
+  const cap=Number($('request-cap').value);
+  if(!Number.isInteger(cap)||cap<1||cap>1000)throw Error('Enter a whole request limit from 1 to 1,000.');
+  // Check the configuration again before reusing labels.
+  const check=await fetch('/api/classify',{method:'GET',cache:'no-store'});
+  if(!check.ok)throw Error('Could not check classifier configuration.');
+  const config=await check.json();
+  if(config.prompt_sha256!==plan.config.prompt_sha256||config.model_requested!==plan.config.model_requested)
+   throw Error('Classifier configuration changed. Estimate the run again.');
+  for(const g of plan.reuse)copyGroup(g.group,g.result);
+  persist();
+  for(let i=0;i<plan.pending.length;i+=15){
+   if(requests>=cap){status('run-status','Request cap reached after '+requests+' Gemini requests. Estimate again to continue.');return}
+   const groups=plan.pending.slice(i,i+15),batch=groups.map(g=>({id:g[0].id,text:g[0].text}));
+   let out;
+   try{requests++;out=await call(batch,$('code').value)}
+   catch(e){for(const g of groups)for(const x of g)failures[x.id]=e.message;persist();throw e}
+   const byId=new Map(out.map(r=>[r.id,r]));
+   for(const group of groups){
+    const r=byId.get(group[0].id);
+    if(r&&!r.error&&r.topic)copyGroup(group,r);
+    else for(const x of group)failures[x.id]='Invalid or missing model output';
+   }
+   completed++;persist();
+   if(completed%5===0)render();
+   status('run-status','Processed '+Math.min(i+15,plan.pending.length)+' of '+plan.pending.length+' unique comments. Failed IDs: '+Object.keys(failures).length+'.');
+   if(i+15<plan.pending.length)await sleep(10000);
+  }
+  status('run-status','Run complete. '+Object.keys(failures).length+' failed. Download results to publish.');
+ }catch(e){status('run-status',e.message+' Estimate again to resume with saved results.',true)}
+ finally{busy=false;$('plan-run').disabled=false;render()}
+};
+function download(name,obj){const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('download').onclick=()=>download('results.json',current(true));
+$('failed-download').onclick=()=>download('failed-items.json',Object.entries(failures).map(([id,reason])=>({id,reason})));
+function csv(t){const rows=[[]];let v='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){v+='"';i++}else q=false}else v+=c}else if(c==='"')q=true;else if(c===','){rows.at(-1).push(v);v=''}else if(c==='\n'){rows.at(-1).push(v.replace(/\r$/,''));v='';rows.push([])}else v+=c}rows.at(-1).push(v);return rows}
+$('validate').onclick=async()=>{
+ const file=$('csv-file').files[0];if(!file){status('validation-status','Choose a CSV first.',true);return}
+ const [raw,...rows]=csv((await file.text()).replace(/^\uFEFF/,'')),h=raw.map(x=>x.trim().toLowerCase());
+ if(!h.includes('id')&&h.includes('key'))h[h.indexOf('key')]='id';
+ if(!h.includes('text')&&h.includes('review'))h[h.indexOf('review')]='text';
+ const get=(r,k)=>h.includes(k)?r[h.indexOf(k)]||'':'';
+ if(!h.includes('id')||!h.includes('text')||!F.some(f=>h.includes('your_'+f))){status('validation-status','CSV needs id, text and at least one your_ label column.',true);return}
+ const labelled=rows.filter(r=>get(r,'id')&&get(r,'text')&&F.some(f=>get(r,'your_'+f)));
+ if(!labelled.length||new Set(labelled.map(r=>get(r,'id'))).size!==labelled.length){status('validation-status','Provide labelled rows with unique IDs and text.',true);return}
+ const out=new Map();$('validate').disabled=true;$('eval').innerHTML='';
+ try{for(let i=0;i<labelled.length;i+=5){const b=labelled.slice(i,i+5).map(r=>({id:get(r,'id'),text:get(r,'text')}));(await call(b)).forEach(r=>out.set(r.id,r));status('validation-status','Compared '+Math.min(i+5,labelled.length)+' of '+labelled.length);if(i+5<labelled.length)await sleep(13000)}
+ const scores=F.map(f=>{const a=labelled.filter(r=>get(r,'your_'+f));return [f,a.filter(r=>out.get(get(r,'id'))?.[f]===get(r,'your_'+f)).length+' of '+a.length]});
+ const misses=[];labelled.forEach(r=>F.forEach(f=>{const human=get(r,'your_'+f),model=out.get(get(r,'id'))?.[f];if(human&&human!==model)misses.push([get(r,'id'),f,human,model||'Invalid or missing',get(r,'text')])}));
+ $('eval').innerHTML='<h3 class="section-title">Agreement by field</h3>'+table(['Field','Agreement'],scores)+'<h3 class="section-title">Disagreements</h3>'+table(['ID','Field','Human','Engine','Comment'],misses);status('validation-status','Comparison complete. Review disagreements manually.')}
+ catch(e){status('validation-status',e.message,true)}finally{$('validate').disabled=false}
+};
+(async()=>{try{const [a,b,c]=await Promise.all([fetch('data/items.json'),fetch('data/results.json'),fetch('data/research-meta.json')]);if(!a.ok||!b.ok||!c.ok)throw Error('Could not load dataset files');items=await a.json();published=await b.json();const meta=await c.json();dates=meta.review_dates;audit=meta.audit;status('date-audit','Excel join: '+audit.matched_dates+' of '+audit.dataset_ids+' IDs matched a review date. Source: '+audit.workbook+'. '+audit.join_key+'. Unmatched dates are not available.');if(!Array.isArray(items)||!Array.isArray(published))throw Error('Dataset files must be JSON arrays');render()}catch(e){status('overview-status',e.message+'. Serve the project using a local server or Vercel.',true)}})();
+tab('overview');
+
+</script>
+</body>
+</html>
